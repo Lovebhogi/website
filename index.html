@@ -3,252 +3,1599 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bhogendra Kusawaha | Evergreen Academy 30th Pearl Jubilee</title>
+  <title>Evergreen Academy – 30th Pearl Jubilee (ESTD 2052 B.S.) | Siraha-01</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cinzel for ceremonial headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- QRCode.js Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              950: '#061529',
+              900: '#0b2545',
+              800: '#13315c',
+              700: '#1d4e89',
+            },
+            pearl: {
+              50: '#fffdf7',
+              100: '#fef9e7',
+              300: '#f3d98b',
+              400: '#e5be53',
+              500: '#d4af37',
+              600: '#b48a1e',
+              700: '#8c670d',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            ceremonial: ['Cinzel', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --primary: #0b3b60;
-      --gold: #d97706;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f6f9;
+      color: #0f172a;
     }
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
-    header {
-      background: linear-gradient(135deg, var(--primary), #164e63);
-      color: #fff;
-      padding: 18px 16px;
-      text-align: center;
-      border-bottom: 4px solid var(--gold);
+    .font-ceremonial {
+      font-family: 'Cinzel', serif;
     }
-    header h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.3px; }
-    header p { margin: 4px 0 0; font-size: 0.9rem; color: #e2e8f0; }
+    .gold-shimmer {
+      background: linear-gradient(135deg, #d4af37 0%, #f3d98b 50%, #b48a1e 100%);
+    }
+    .royal-gradient {
+      background: linear-gradient(135deg, #061529 0%, #0b2545 55%, #13315c 100%);
+    }
+    /* Custom scrollbar for horizontal tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .nav-bar {
+    /* Fullscreen slideshow adjustments */
+    #slideshowContainer:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: center;
-      gap: 8px;
-      background: #fff;
-      padding: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      background: radial-gradient(circle at center, #13315c 0%, #061529 100%);
     }
-    .nav-btn {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--primary);
-      padding: 9px 15px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .nav-btn.doc-link { background: var(--gold); color: #fff; border-color: var(--gold); }
-
-    .container { max-width: 960px; margin: 20px auto; padding: 0 14px; }
-    .tab-panel { display: none; background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
-    .tab-panel.active { display: block; }
-
-    .banner { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; padding: 12px; border-radius: 8px; margin-bottom: 16px; display: none; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
-    input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
-    .btn { background: var(--primary); color: #fff; border: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 12px; }
-    .btn-secondary { background: #475569; }
-    .pass-box { margin-top: 18px; padding: 16px; border: 2px dashed var(--gold); border-radius: 10px; text-align: center; display: none; background: #fffbeb; }
-    #qrcode { display: flex; justify-content: center; margin: 10px 0; }
-
-    table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 0.88rem; }
-    th, td { border-bottom: 1px solid #e2e8f0; padding: 9px; text-align: left; }
-    th { background: #f8fafc; color: var(--primary); }
-
-    .slideshow-box {
-      position: relative;
-      background: #0f172a;
-      color: #fff;
-      border-radius: 12px;
-      overflow: hidden;
-      min-height: 420px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    .slide { display: none; width: 100%; padding: 32px 20px; }
-    .slide.active { display: block; }
-    .slide img { max-height: 290px; max-width: 100%; border-radius: 10px; margin-bottom: 14px; border: 2px solid rgba(255,255,255,0.2); }
-    .slide h2 { margin: 8px 0 6px; color: #fbbf24; }
-    .slide-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 14px;
+    #slideshowContainer:fullscreen .slide-img {
+      max-height: 55vh;
     }
 
-    .profile-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 14px;
+    /* Print Styling for Design Studio */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printableCanvas, #printableCanvas * {
+        visibility: visible !important;
+      }
+      #printableCanvas {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
     }
-    .profile-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 18px 14px;
-      text-align: center;
-      background: #f8fafc;
-    }
-    .profile-card.lead { border: 2px solid var(--gold); background: #fffbeb; }
-    .avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--primary);
-      margin-bottom: 10px;
-      background: #cbd5e1;
-    }
-    .role-badge {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .profile-card.lead .role-badge { background: var(--gold); }
-    .profile-card h3 { margin: 4px 0; font-size: 1.05rem; color: var(--primary); }
-    .profile-card p { margin: 0; font-size: 0.85rem; color: #475569; }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-  <header>
-    <h1>Evergreen Academy – 30th Pearl Jubilee</h1>
-    <p>Siraha-01, Nepal • ESTD 2052 • bhogendrakusawaha.com.np</p>
-  </header>
-
-  <nav class="nav-bar">
-    <button class="nav-btn active" onclick="switchTab('qrTab', this)">QR Registration</button>
-    <button class="nav-btn" onclick="switchTab('slideTab', this)">Jubilee Slideshow</button>
-    <a class="nav-btn doc-link" href="?view=documentary" target="_blank" rel="noopener">▶ Play Documentary (New Tab)</a>
-    <button class="nav-btn" onclick="switchTab('teamTab', this)">Responsibility Members</button>
-  </nav>
-
-  <div class="container">
-
-    <section id="qrTab" class="tab-panel active">
-      <div id="scanBanner" class="banner"></div>
-      <form id="regForm">
-        <div class="grid">
-          <div>
-            <label for="guestId">Individual Pass / QR ID</label>
-            <input type="text" id="guestId" required />
-          </div>
-          <div>
-            <label for="role">Participant Category</label>
-            <select id="role">
-              <option value="Alumni">Alumni</option>
-              <option value="Chief / Special Guest">Chief / Special Guest</option>
-              <option value="Parent">Parent</option>
-              <option value="Student">Student</option>
-              <option value="Teacher / Staff">Teacher / Staff</option>
-            </select>
-          </div>
-          <div>
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" placeholder="Enter full name" required />
-          </div>
-          <div>
-            <label for="phone">Phone / Batch</label>
-            <input type="text" id="phone" placeholder="e.g., 98XXXXXXXX or Batch 2075" />
-          </div>
-        </div>
-        <button type="submit" class="btn">Register &amp; Check In</button>
-        <button type="button" class="btn btn-secondary" onclick="exportCSV()">Download Attendance CSV</button>
-      </form>
-
-      <div id="passBox" class="pass-box">
-        <strong id="passTitle"></strong>
-        <div id="qrcode"></div>
-        <small id="passUrl" style="word-break: break-all; color: #475569;"></small>
-      </div>
-
-      <table>
-        <thead>
-          <tr><th>ID</th><th>Name</th><th>Category</th><th>Check-In Time</th></tr>
-        </thead>
-        <tbody id="logBody"></tbody>
-      </table>
-    </section>
-
-    <section id="slideTab" class="tab-panel">
-      <div id="slideshowContainer" class="slideshow-box">
-        <div class="slide active">
-          <img src="2.jpg" onerror="this.style.display='none'" alt="Evergreen Academy 30th Anniversary" />
-          <h2>Evergreen Academy – 30 Years of Excellence</h2>
-          <p>Celebrating three decades of academic dedication in Siraha-01 (ESTD 2052 – 2083).</p>
-        </div>
-        <div class="slide">
-          <img src="assets/slide2.jpg" onerror="this.style.display='none'" alt="Pearl Jubilee Celebration" />
-          <h2>Pearl Jubilee Grand Celebration</h2>
-          <p>Honoring Alumni, Founders, Teachers, Parents, and Students on 2083 Falgun 29.</p>
-        </div>
-        <div class="slide">
-          <img src="assets/slide3.jpg" onerror="this.style.display='none'" alt="Digital Transformation" />
-          <h2>Smart Campus &amp; Digital Innovation</h2>
-          <p>QR-Enabled Guest Management, Documentary Showcase &amp; Jubilee Archives.</p>
-        </div>
-      </div>
-
-      <div class="slide-controls">
-        <button class="btn" onclick="changeSlide(-1)">◀ Previous</button>
-        <button class="btn" onclick="toggleAutoPlay()" id="autoBtn">Pause Auto-Play</button>
-        <button class="btn" onclick="changeSlide(1)">Next ▶</button>
-        <button class="btn btn-secondary" onclick="openFullscreen()">⛶ Fullscreen Mode</button>
-      </div>
-    </section>
-
-    <section id="teamTab" class="tab-panel">
-      <h2 style="margin-top:0; color:var(--primary);">Digital Work &amp; Event Responsibility Committee</h2>
-      <div class="profile-grid" id="memberGrid"></div>
-    </section>
-
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-royal-900 text-white px-5 py-3.5 shadow-2xl border border-pearl-500/60 transition-all duration-300">
+    <div class="flex items-center gap-3">
+      <i id="toastIcon" class="fa-solid fa-circle-check text-pearl-400 text-lg"></i>
+      <p id="toastText" class="text-sm font-medium"></p>
+    </div>
   </div>
 
-  <script src="script.js"></script>
-  <script>
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('view') === 'documentary') {
-      document.body.innerHTML = `
-        <div style="min-height:100vh; background:#090d16; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center; font-family:system-ui,sans-serif;">
-          <h1 style="color:#fbbf24; margin-bottom:6px;">Evergreen Academy – 30th Anniversary Documentary</h1>
-          <p style="color:#cbd5e1; margin-top:0; margin-bottom:18px;">Siraha-01, Nepal (ESTD 2052) • Digital Head Bhogendra Kusawaha</p>
-          <video controls autoplay style="width:100%; max-width:920px; border-radius:12px; border:2px solid #d97706; background:#000;">
-            <source src="assets/documentary.mp4" type="video/mp4" />
-            Your browser does not support the video tag. Upload <code>assets/documentary.mp4</code> to play.
-          </video>
-          <button onclick="window.close()" style="margin-top:18px; padding:10px 20px; border:none; border-radius:8px; background:#d97706; color:#fff; font-weight:600; cursor:pointer;">Close Documentary Tab</button>
+  <!-- Dedicated Full-Screen Documentary Theater Mode (Triggered via ?view=documentary) -->
+  <div id="documentaryTheaterView" class="hidden min-h-screen bg-royal-950 text-white flex-col items-center justify-center p-4 sm:p-8">
+    <div class="max-w-5xl w-full bg-royal-900/90 border-2 border-pearl-500 rounded-2xl p-5 sm:p-8 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-pearl-500 text-royal-950 mb-2">
+            30th Pearl Jubilee Official Film
+          </span>
+          <h1 class="font-ceremonial text-xl sm:text-3xl font-bold text-pearl-300">
+            Evergreen Academy – Three Decades of Excellence
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Siraha-01, Nepal • ESTD 2052 B.S. • Directed &amp; Presented by Digital Head Bhogendra Kusawaha
+          </p>
         </div>
-      `;
+        <div class="flex gap-2">
+          <a href="?" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i> Back to Portal
+          </a>
+          <button onclick="window.close()" class="px-4 py-2.5 rounded-xl bg-pearl-500 hover:bg-pearl-400 text-royal-950 text-sm font-bold transition">
+            <i class="fa-solid fa-xmark mr-1.5"></i> Close Tab
+          </button>
+        </div>
+      </div>
+
+      <div class="relative rounded-xl overflow-hidden bg-black border border-pearl-500/40 shadow-inner aspect-video">
+        <video id="theaterVideo" controls autoplay playsinline class="w-full h-full object-contain">
+          <source src="assets/documentary.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-300 bg-royal-950/60 p-4 rounded-xl border border-white/10">
+        <div>
+          <strong class="text-pearl-300">Archive Note:</strong> Place your official jubilee video file at <code class="bg-white/10 px-2 py-0.5 rounded text-pearl-300">assets/documentary.mp4</code> in your repository.
+        </div>
+        <button onclick="document.getElementById('theaterVideo').requestFullscreen()" class="px-3.5 py-2 rounded-lg bg-royal-700 hover:bg-royal-800 text-white font-semibold">
+          <i class="fa-solid fa-expand mr-1.5"></i> Fullscreen Video
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Portal Wrapper -->
+  <div id="mainAppWrapper" class="flex-1 flex flex-col">
+
+    <!-- Ceremonial Header -->
+    <header class="royal-gradient text-white border-b-4 border-pearl-500 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 py-5 sm:py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4 text-center md:text-left flex-col sm:flex-row">
+          <!-- Custom SVG Pearl Jubilee Emblem -->
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl gold-shimmer p-0.5 shadow-xl shrink-0">
+            <div class="w-full h-full bg-royal-950 rounded-2xl flex flex-col items-center justify-center text-pearl-300">
+              <span class="font-ceremonial text-2xl sm:text-3xl font-extrabold leading-none">30</span>
+              <span class="text-[9px] uppercase tracking-widest font-bold text-pearl-400 mt-0.5">Years</span>
+              <span class="text-[8px] text-slate-300">2052 B.S.</span>
+            </div>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-pearl-500/20 border border-pearl-400/40 text-pearl-300 text-xs font-semibold mb-1.5">
+              <i class="fa-solid fa-award"></i> Pearl Jubilee Celebration • ESTD 2052 B.S.
+            </div>
+            <h1 class="font-ceremonial text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-wide text-white">
+              EVERGREEN ACADEMY
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 mt-0.5">
+              Siraha-01, Madhesh Province, Nepal • Official 30th Anniversary Digital Portal
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Status Pill -->
+        <div class="flex flex-wrap justify-center md:justify-end gap-2.5">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-pearl-300 font-semibold">Grand Jubilee</div>
+            <div class="text-sm font-bold text-white">2083 Falgun 29</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-pearl-300 font-semibold">Checked-In</div>
+            <div id="headerTotalCount" class="text-sm font-bold text-emerald-300">0 Guests</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Responsive Navigation Tabs -->
+      <nav class="bg-royal-950/90 border-t border-white/10 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar py-2 gap-1.5 sm:gap-2">
+          <button data-tab="registration" onclick="switchTab('registration')" class="tab-btn active shrink-0 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition bg-pearl-500 text-royal-950 shadow">
+            <i class="fa-solid fa-qrcode"></i>
+            <span>1. QR Registration</span>
+          </button>
+          <button data-tab="media" onclick="switchTab('media')" class="tab-btn shrink-0 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition text-slate-200 hover:bg-white/10">
+            <i class="fa-solid fa-film"></i>
+            <span>2. Documentary, Slides &amp; Team</span>
+          </button>
+          <button data-tab="programs" onclick="switchTab('programs')" class="tab-btn shrink-0 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition text-slate-200 hover:bg-white/10">
+            <i class="fa-solid fa-trophy"></i>
+            <span>3. Programs, Scores &amp; Lucky Draw</span>
+          </button>
+          <button data-tab="live" onclick="switchTab('live')" class="tab-btn shrink-0 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition text-slate-200 hover:bg-white/10">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
+            </span>
+            <span>4. Live Events &amp; Visitor QR</span>
+          </button>
+          <button data-tab="studio" onclick="switchTab('studio')" class="tab-btn shrink-0 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition text-slate-200 hover:bg-white/10">
+            <i class="fa-solid fa-certificate"></i>
+            <span>5. Banner, Certificate &amp; Invite</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Tab Content Container -->
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 flex-1">
+
+      <!-- ===================================================================== -->
+      <!-- TAB 1: REGISTRATION & INDIVIDUAL QR CHECK-IN                          -->
+      <!-- ===================================================================== -->
+      <section id="tab-registration" class="tab-section space-y-6">
+        <!-- Automatic QR Scan Verification Banner -->
+        <div id="qrScanBanner" class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-500 p-4 sm:p-5 shadow-md">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Individual QR Pass Verified</span>
+                <h3 id="qrBannerTitle" class="text-base sm:text-lg font-extrabold text-emerald-950"></h3>
+                <p id="qrBannerMeta" class="text-xs sm:text-sm text-emerald-800"></p>
+              </div>
+            </div>
+            <button onclick="document.getElementById('qrScanBanner').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-emerald-200/70 hover:bg-emerald-200 text-emerald-900 text-xs font-semibold">
+              Dismiss
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Category Summary Counters -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5" id="categoryStatsGrid"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Registration Form -->
+          <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-royal-900">Participant &amp; Guest Registration</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Register walk-ins or scan personalized QR invitations for instant check-in.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-pearl-100 text-pearl-700 text-xs font-bold border border-pearl-300">
+                Instant QR Pass
+              </span>
+            </div>
+
+            <form id="registrationForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Pass / QR ID *</label>
+                  <div class="flex gap-2">
+                    <input type="text" id="regId" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono font-bold text-royal-900 bg-slate-50 focus:outline-none focus:border-royal-700" />
+                    <button type="button" onclick="resetRegId()" title="Generate New ID" class="px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300">
+                      <i class="fa-solid fa-rotate"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Category *</label>
+                  <select id="regCategory" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-royal-700">
+                    <option value="Alumni">Alumni (Ex-Student)</option>
+                    <option value="Teacher">Teacher / Faculty</option>
+                    <option value="Student">Current Student</option>
+                    <option value="Staff">Administrative / Support Staff</option>
+                    <option value="Committee Member">Jubilee Committee Member</option>
+                    <option value="Guardian">Parent / Guardian</option>
+                    <option value="Visitor">Chief / Special Guest &amp; Visitor</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name *</label>
+                  <input type="text" id="regName" placeholder="e.g., Ramesh Kumar Yadav" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-royal-700" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Phone / Batch / Class</label>
+                  <input type="text" id="regPhone" placeholder="e.g., 98428XXXXX or SLC Batch 2068" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-royal-700" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Role / Designation / Address</label>
+                <input type="text" id="regAffiliation" placeholder="e.g., Siraha-01 / Civil Engineer / Grade 10 Section A" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-royal-700" />
+              </div>
+
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button type="submit" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-royal-900 hover:bg-royal-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-check-circle text-pearl-400"></i> Complete Registration &amp; Generate QR
+                </button>
+                <button type="button" onclick="exportRegistrationsCSV()" class="px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition flex items-center gap-2">
+                  <i class="fa-solid fa-file-csv"></i> Export CSV
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Generated Digital QR Pass Preview -->
+          <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-royal-900 flex items-center gap-2">
+                <i class="fa-solid fa-id-badge text-pearl-600"></i> Individual Digital Entry Pass
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Scan this QR code at the gate or food/program counters for instant verification.</p>
+            </div>
+
+            <div id="digitalPassCard" class="my-4 rounded-2xl royal-gradient text-white p-5 border-2 border-pearl-500 shadow-lg text-center relative overflow-hidden">
+              <div class="text-[10px] uppercase tracking-widest text-pearl-300 font-bold">Evergreen Academy • Siraha-01</div>
+              <div class="font-ceremonial text-base font-bold text-white mt-0.5">30th Pearl Jubilee Pass</div>
+              <div class="my-3 bg-white p-3 rounded-xl inline-block shadow-md">
+                <div id="generatedPassQr"></div>
+              </div>
+              <div id="passHolderName" class="text-lg font-extrabold text-pearl-300">Ready for Registration</div>
+              <div id="passHolderMeta" class="text-xs text-slate-200 mt-0.5">Fill out the form to issue a personal QR pass</div>
+              <div id="passHolderId" class="mt-2 inline-block px-3 py-0.5 rounded-full bg-white/15 font-mono text-xs font-bold text-white">EA30-XXXX</div>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="button" onclick="copyPassLink()" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 transition">
+                <i class="fa-solid fa-link mr-1"></i> Copy Individual QR Link
+              </button>
+              <button type="button" onclick="sendToCertificate()" class="w-full py-2.5 px-3 rounded-xl bg-pearl-100 hover:bg-pearl-300/50 text-pearl-700 text-xs font-bold border border-pearl-400 transition">
+                <i class="fa-solid fa-certificate mr-1"></i> Issue Certificate
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registered Attendees Directory Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-royal-900">Registered Attendees &amp; Check-In Log</h3>
+              <p class="text-xs text-slate-500">Live directory stored locally in your browser. Click any row to view their QR pass.</p>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="regSearchInput" oninput="renderRegistrationTable()" placeholder="Search name, ID, or category..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm w-full sm:w-64 focus:outline-none focus:border-royal-700" />
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-y border-slate-200 text-royal-900 uppercase text-[11px] tracking-wider">
+                  <th class="py-3 px-3">Pass ID</th>
+                  <th class="py-3 px-3">Full Name</th>
+                  <th class="py-3 px-3">Category</th>
+                  <th class="py-3 px-3">Phone / Batch</th>
+                  <th class="py-3 px-3">Affiliation</th>
+                  <th class="py-3 px-3">Check-In</th>
+                  <th class="py-3 px-3 text-right">Pass</th>
+                </tr>
+              </thead>
+              <tbody id="registrationTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 2: DOCUMENTARY, FULLSCREEN SLIDESHOW & COMMITTEE PROFILES         -->
+      <!-- ===================================================================== -->
+      <section id="tab-media" class="tab-section hidden space-y-8">
+        <!-- Documentary Showcase Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="royal-gradient p-5 sm:p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-pearl-500 text-royal-950 text-xs font-extrabold uppercase tracking-wider">
+                Official Jubilee Documentary
+              </span>
+              <h2 class="font-ceremonial text-xl sm:text-2xl font-bold mt-2 text-pearl-300">
+                30 Years of Evergreen Academy (2052 – 2083 B.S.)
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                A visual journey through our founding days in Siraha-01, academic milestones, alumni achievements, and future vision.
+              </p>
+            </div>
+            <a href="?view=documentary" target="_blank" rel="noopener" class="shrink-0 px-5 py-3 rounded-xl gold-shimmer text-royal-950 font-extrabold text-sm shadow-lg hover:opacity-95 transition inline-flex items-center justify-center gap-2">
+              <i class="fa-solid fa-up-right-from-square"></i> Open Documentary in New Tab
+            </a>
+          </div>
+
+          <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8">
+              <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-300 aspect-video relative shadow-inner">
+                <video id="embeddedDocVideo" controls playsinline poster="" class="w-full h-full object-contain">
+                  <source src="assets/documentary.mp4" type="video/mp4" />
+                  Your browser does not support video playback.
+                </video>
+              </div>
+            </div>
+            <div class="lg:col-span-4 space-y-3">
+              <div class="p-4 rounded-xl bg-pearl-50 border border-pearl-300">
+                <h4 class="font-bold text-royal-900 text-sm mb-1"><i class="fa-solid fa-clapperboard text-pearl-600 mr-1.5"></i> Production Credits</h4>
+                <ul class="text-xs text-slate-700 space-y-1.5 mt-2">
+                  <li><strong>Institution:</strong> Evergreen Academy, Siraha-01</li>
+                  <li><strong>Established:</strong> 2052 B.S. (30th Pearl Jubilee)</li>
+                  <li><strong>Digital Head:</strong> Bhogendra Kusawaha</li>
+                  <li><strong>Video Source:</strong> <code class="bg-white px-1.5 py-0.5 rounded border">assets/documentary.mp4</code></li>
+                </ul>
+              </div>
+              <a href="?view=documentary" target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-xl bg-royal-900 hover:bg-royal-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-play"></i> Launch Theater Mode (New Tab)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fullscreen Jubilee Stage Slideshow -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-royal-900">Pearl Jubilee Stage Slideshow</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Use Fullscreen Mode for stage LED projection during the ceremony.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="prevSlide()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold border border-slate-300">
+                <i class="fa-solid fa-chevron-left mr-1"></i> Prev
+              </button>
+              <button id="slideAutoBtn" onclick="toggleSlideAuto()" class="px-3.5 py-2 rounded-xl bg-pearl-100 hover:bg-pearl-300/60 text-pearl-800 text-xs sm:text-sm font-bold border border-pearl-400">
+                <i class="fa-solid fa-pause mr-1"></i> Pause Auto
+              </button>
+              <button onclick="nextSlide()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold border border-slate-300">
+                Next <i class="fa-solid fa-chevron-right ml-1"></i>
+              </button>
+              <button onclick="launchSlideshowFullscreen()" class="px-4 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-white text-xs sm:text-sm font-bold shadow">
+                <i class="fa-solid fa-expand mr-1.5 text-pearl-400"></i> Fullscreen Stage View
+              </button>
+            </div>
+          </div>
+
+          <div id="slideshowContainer" class="relative rounded-2xl royal-gradient text-white p-6 sm:p-10 min-h-[380px] flex flex-col items-center justify-center text-center border-2 border-pearl-500/60 shadow-xl overflow-hidden">
+            <div id="slidesWrapper" class="w-full max-w-4xl mx-auto"></div>
+            <!-- Slide Indicators -->
+            <div id="slideDots" class="flex justify-center gap-2 mt-6"></div>
+          </div>
+        </div>
+
+        <!-- Digital Work & Event Responsibility Committee Profiles -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="border-b border-slate-100 pb-4 mb-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-pearl-700">Organizing &amp; Technical Team</span>
+            <h2 class="text-lg sm:text-2xl font-bold text-royal-900 mt-0.5">Digital Work &amp; Event Responsibility Committee</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Dedicated team managing QR registration, stage visuals, documentary screening, and live portal operations.</p>
+          </div>
+
+          <div id="committeeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 3: PROGRAMS, COMPETITIONS, RESULTS & LUCKY DRAW                   -->
+      <!-- ===================================================================== -->
+      <section id="tab-programs" class="tab-section hidden space-y-6">
+        <!-- Event Dates & Milestone Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-4 border-l-4 border-royal-900 shadow-sm">
+            <div class="text-xs font-bold text-pearl-700 uppercase">2083 Falgun 26</div>
+            <h3 class="font-bold text-royal-900 text-base mt-1">Inter-House Quiz &amp; Spelling</h3>
+            <p class="text-xs text-slate-500 mt-1">Junior &amp; Senior Houses • School Auditorium (10:30 AM)</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border-l-4 border-pearl-500 shadow-sm">
+            <div class="text-xs font-bold text-pearl-700 uppercase">2083 Falgun 27</div>
+            <h3 class="font-bold text-royal-900 text-base mt-1">Oratory &amp; Debate Championship</h3>
+            <p class="text-xs text-slate-500 mt-1">Nepali &amp; English Debate • Main Hall (11:00 AM)</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border-l-4 border-emerald-600 shadow-sm">
+            <div class="text-xs font-bold text-emerald-700 uppercase">2083 Falgun 28</div>
+            <h3 class="font-bold text-royal-900 text-base mt-1">Annual Sports &amp; Alumni Friendly</h3>
+            <p class="text-xs text-slate-500 mt-1">Athletics, Volleyball &amp; Cricket • Academy Ground</p>
+          </div>
+          <div class="royal-gradient text-white rounded-2xl p-4 border-l-4 border-pearl-400 shadow-md">
+            <div class="text-xs font-bold text-pearl-300 uppercase">2083 Falgun 29 • Main Day</div>
+            <h3 class="font-bold text-white text-base mt-1">30th Pearl Jubilee Grand Ceremony</h3>
+            <p class="text-xs text-slate-200 mt-1">Documentary, Cultural Gala, Awards &amp; Lucky Draw</p>
+          </div>
+        </div>
+
+        <!-- Lucky Draw Winner Selector -->
+        <div class="royal-gradient rounded-2xl p-6 text-white border-2 border-pearl-500 shadow-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-pearl-500 text-royal-950 text-xs font-extrabold uppercase tracking-wider">
+                <i class="fa-solid fa-gift mr-1"></i> Jubilee Lucky Draw
+              </span>
+              <h2 class="font-ceremonial text-2xl sm:text-3xl font-bold text-pearl-300">
+                Pearl Jubilee Raffle &amp; Winner Selector
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-200">
+                Draws a verified random winner directly from all checked-in participants in the QR Registration system (or custom prize tier).
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <select id="luckyPrizeTier" class="rounded-xl bg-royal-950 border border-pearl-400/50 text-white px-3.5 py-2.5 text-sm font-semibold">
+                  <option value="Grand Bumper Gift">Grand Bumper Gift</option>
+                  <option value="1st Runner-Up Gift">1st Runner-Up Gift</option>
+                  <option value="Alumni Special Token">Alumni Special Token</option>
+                  <option value="Visitor Door Prize">Visitor Door Prize</option>
+                </select>
+                <button id="spinLuckyBtn" onclick="runLuckyDraw()" class="px-6 py-2.5 rounded-xl gold-shimmer text-royal-950 font-extrabold text-sm shadow-lg hover:opacity-95 transition flex items-center gap-2">
+                  <i class="fa-solid fa-shuffle"></i> Draw Lucky Winner
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="bg-royal-950/90 border-2 border-pearl-400 rounded-2xl p-5 text-center shadow-inner">
+                <div class="text-[11px] uppercase tracking-widest text-pearl-400 font-bold">Selected Winner Display</div>
+                <div id="luckySlotDisplay" class="my-3 py-4 px-3 rounded-xl bg-white/5 border border-white/10">
+                  <div id="luckyWinnerName" class="font-ceremonial text-xl sm:text-2xl font-extrabold text-white">Ready to Draw</div>
+                  <div id="luckyWinnerDetails" class="text-xs sm:text-sm text-pearl-300 mt-1">Click "Draw Lucky Winner" to pick from registered guests</div>
+                </div>
+                <div id="luckyHistoryList" class="text-left max-h-28 overflow-y-auto space-y-1 text-xs text-slate-300 border-t border-white/10 pt-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program Nominee Registration & Scoreboard Manager -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Nominee Registration -->
+          <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <h3 class="text-lg font-bold text-royal-900 mb-1">Program Nominee Registration</h3>
+            <p class="text-xs text-slate-500 mb-4">Nominate students, teachers, or alumni for stage events &amp; competitions.</p>
+
+            <form id="nomineeForm" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Participant / Team Name *</label>
+                <input type="text" id="nomName" required placeholder="e.g., Aayush Jha / Sagarmatha House" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Program Category</label>
+                  <select id="nomEvent" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <option value="Quiz Competition">Quiz Competition</option>
+                    <option value="Debate Competition">Debate Competition</option>
+                    <option value="Cultural Dance / Song">Cultural Dance / Song</option>
+                    <option value="Sports & Games">Sports &amp; Games</option>
+                    <option value="Poetry / Speech">Poetry / Speech</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Class / House / Batch</label>
+                  <input type="text" id="nomHouse" placeholder="e.g., Grade 9 / Red House" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-royal-900 hover:bg-royal-800 text-white font-bold text-sm transition">
+                <i class="fa-solid fa-user-plus mr-1.5 text-pearl-400"></i> Register Nominee
+              </button>
+            </form>
+
+            <div class="mt-5 border-t border-slate-100 pt-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Registered Nominees (<span id="nomineeCount">0</span>)</h4>
+              <div id="nomineeList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- Quiz Marks, Debate & Games Results Scoreboard -->
+          <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-royal-900">Competitions Scoreboard &amp; Results</h3>
+                <p class="text-xs text-slate-500">Live Quiz marks, Debate points, and Sports/Games medal standings.</p>
+              </div>
+            </div>
+
+            <!-- Add / Update Score Form -->
+            <form id="scoreForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4">
+              <div class="sm:col-span-3">
+                <select id="scoreCategory" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-semibold">
+                  <option value="Quiz">Quiz Marks</option>
+                  <option value="Debate">Debate</option>
+                  <option value="Games">Games / Sports</option>
+                </select>
+              </div>
+              <div class="sm:col-span-4">
+                <input type="text" id="scoreTeam" required placeholder="House / Participant Name" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
+              </div>
+              <div class="sm:col-span-2">
+                <input type="number" id="scorePoints" required placeholder="Marks" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
+              </div>
+              <div class="sm:col-span-3">
+                <button type="submit" class="w-full py-2 px-3 rounded-lg bg-pearl-600 hover:bg-pearl-700 text-white text-xs font-bold">
+                  + Post Score
+                </button>
+              </div>
+            </form>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-royal-900 text-white text-[11px] uppercase tracking-wider">
+                    <th class="py-2.5 px-3 rounded-tl-lg">Category</th>
+                    <th class="py-2.5 px-3">Team / Participant</th>
+                    <th class="py-2.5 px-3">Marks / Score</th>
+                    <th class="py-2.5 px-3">Standing</th>
+                    <th class="py-2.5 px-3 rounded-tr-lg text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="scoreboardBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 4: LIVE EVENTS & VISITOR SELF-SERVICE QR PORTAL                   -->
+      <!-- ===================================================================== -->
+      <section id="tab-live" class="tab-section hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Visitor QR Code Card -->
+          <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border-2 border-pearl-500 p-6 text-center flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold uppercase">
+                <span class="w-2 h-2 rounded-full bg-rose-600 animate-ping"></span> Visitor Live Screen
+              </span>
+              <h2 class="text-xl font-bold text-royal-900 mt-2">Scan to Follow Live on Your Phone</h2>
+              <p class="text-xs text-slate-600 mt-1">
+                Visitors &amp; guardians can scan this QR code with their mobile camera to view ongoing stage programs, live quiz scores, and announcements.
+              </p>
+            </div>
+
+            <div class="my-5 p-4 rounded-2xl bg-pearl-50 border border-pearl-300 inline-block mx-auto shadow-inner">
+              <div id="visitorLiveQr"></div>
+            </div>
+
+            <div class="space-y-2">
+              <p id="visitorLiveUrlText" class="text-[11px] font-mono text-slate-500 break-all bg-slate-100 p-2 rounded-lg"></p>
+              <button onclick="copyLiveVisitorUrl()" class="w-full py-2.5 px-4 rounded-xl bg-royal-900 hover:bg-royal-800 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-share-nodes mr-1.5 text-pearl-400"></i> Copy Live Visitor Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Ongoing Stage Events & Live Announcements -->
+          <div class="lg:col-span-8 space-y-6">
+            <!-- Live Stage Ticker / Announcement Banner -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="text-base sm:text-lg font-bold text-royal-900 flex items-center gap-2">
+                  <i class="fa-solid fa-bullhorn text-pearl-600"></i> Live Stage Announcements
+                </h3>
+                <span class="text-xs text-slate-400">Visible to all mobile visitors</span>
+              </div>
+
+              <div id="liveAnnouncementBox" class="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 font-semibold text-sm mb-3">
+                Welcome to Evergreen Academy 30th Pearl Jubilee! Morning Assembly &amp; Guest Welcome Ceremony is currently underway at the Main Stage.
+              </div>
+
+              <div class="flex gap-2">
+                <input type="text" id="newAnnouncementInput" placeholder="Post a live update for visitors (e.g., Quiz Final starting in 10 mins)..." class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm" />
+                <button onclick="updateAnnouncement()" class="px-4 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-white text-xs sm:text-sm font-bold shrink-0">
+                  Broadcast
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Program Timeline -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-lg font-bold text-royal-900">Ongoing &amp; Upcoming Stage Schedule</h3>
+                  <p class="text-xs text-slate-500">Click status badges to cycle between Live Now, Up Next, and Completed.</p>
+                </div>
+              </div>
+
+              <div id="liveEventsList" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 5: BANNER, CERTIFICATE & INVITATION DESIGN STUDIO (WITH QR)       -->
+      <!-- ===================================================================== -->
+      <section id="tab-studio" class="tab-section hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Controls Panel -->
+          <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div>
+              <h2 class="text-lg font-bold text-royal-900">Jubilee Print &amp; QR Design Studio</h2>
+              <p class="text-xs text-slate-500">Create official banners, certificates, and QR-verified invitations.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Document Template</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setStudioTemplate('invitation')" id="tplBtn-invitation" class="studio-tpl-btn py-2 px-2 rounded-xl text-xs font-bold border-2 border-royal-900 bg-royal-900 text-white">
+                  Invitation
+                </button>
+                <button type="button" onclick="setStudioTemplate('certificate')" id="tplBtn-certificate" class="studio-tpl-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700">
+                  Certificate
+                </button>
+                <button type="button" onclick="setStudioTemplate('banner')" id="tplBtn-banner" class="studio-tpl-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700">
+                  Stage Banner
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Recipient / Guest / Title Name</label>
+              <input type="text" id="studioRecipient" value="Hon. Chief Guest &amp; Alumni" oninput="renderStudioPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Award / Event Subtitle</label>
+              <input type="text" id="studioSubtitle" value="30th Pearl Jubilee Grand Celebration" oninput="renderStudioPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Event Date (B.S.)</label>
+                <input type="text" id="studioDate" value="2083 Falgun 29" oninput="renderStudioPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Venue</label>
+                <input type="text" id="studioVenue" value="Evergreen Academy, Siraha-01" oninput="renderStudioPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Custom Citation / Message</label>
+              <textarea id="studioMessage" rows="3" oninput="renderStudioPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">You are cordially invited to grace the historic 30th Anniversary (Pearl Jubilee) celebration of Evergreen Academy, Siraha-01.</textarea>
+            </div>
+
+            <div class="pt-2 space-y-2">
+              <button type="button" onclick="window.print()" class="w-full py-3 px-4 rounded-xl gold-shimmer text-royal-950 font-extrabold text-sm shadow-md hover:opacity-95 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-print"></i> Print / Save as PDF
+              </button>
+              <button type="button" onclick="copyStudioShareLink()" class="w-full py-2.5 px-4 rounded-xl bg-royal-900 hover:bg-royal-800 text-white text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-qrcode text-pearl-400"></i> Copy Digital QR Verification Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Printable Preview Area -->
+          <div class="lg:col-span-8 flex flex-col justify-center">
+            <div id="printableCanvas" class="rounded-2xl shadow-2xl overflow-hidden border-8 border-double border-pearl-500 bg-pearl-50 text-royal-950 p-6 sm:p-10 relative">
+              <!-- Decorative Corner Accents -->
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-pearl-500/50 pb-5">
+                <div class="flex items-center gap-3 text-center sm:text-left flex-col sm:flex-row">
+                  <div class="w-14 h-14 rounded-xl royal-gradient text-pearl-300 flex flex-col items-center justify-center border-2 border-pearl-500 shrink-0">
+                    <span class="font-ceremonial text-xl font-extrabold leading-none">30</span>
+                    <span class="text-[8px] uppercase font-bold">Years</span>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-bold uppercase tracking-widest text-pearl-700">ESTD 2052 B.S. • Siraha-01, Nepal</div>
+                    <h2 class="font-ceremonial text-2xl sm:text-3xl font-extrabold text-royal-900">EVERGREEN ACADEMY</h2>
+                  </div>
+                </div>
+                <span id="previewBadgeLabel" class="px-4 py-1.5 rounded-full royal-gradient text-pearl-300 text-xs font-extrabold uppercase tracking-widest border border-pearl-500">
+                  Official Invitation
+                </span>
+              </div>
+
+              <!-- Dynamic Center Body -->
+              <div class="py-8 text-center space-y-3">
+                <div id="previewSubtitle" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-pearl-700">
+                  30th Pearl Jubilee Grand Celebration
+                </div>
+                <h3 id="previewRecipient" class="font-ceremonial text-2xl sm:text-4xl font-extrabold text-royal-900 underline decoration-pearl-500 decoration-2 underline-offset-8">
+                  Hon. Chief Guest &amp; Alumni
+                </h3>
+                <p id="previewMessage" class="max-w-2xl mx-auto text-xs sm:text-base text-slate-700 leading-relaxed pt-3">
+                  You are cordially invited to grace the historic 30th Anniversary (Pearl Jubilee) celebration of Evergreen Academy, Siraha-01.
+                </p>
+                <div class="pt-3 flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-bold text-royal-900">
+                  <span class="px-3.5 py-1.5 rounded-lg bg-white border border-pearl-400">
+                    <i class="fa-regular fa-calendar text-pearl-600 mr-1.5"></i> <span id="previewDate">2083 Falgun 29</span>
+                  </span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-white border border-pearl-400">
+                    <i class="fa-solid fa-location-dot text-pearl-600 mr-1.5"></i> <span id="previewVenue">Evergreen Academy, Siraha-01</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Signatures & Scannable QR Verification Block -->
+              <div class="border-t-2 border-pearl-500/50 pt-5 mt-2 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="text-center sm:text-left">
+                  <div class="w-40 border-b border-royal-900/60 mb-1 mx-auto sm:mx-0"></div>
+                  <div class="text-xs font-extrabold text-royal-900">Principal</div>
+                  <div class="text-[11px] text-slate-600">Evergreen Academy, Siraha-01</div>
+                </div>
+
+                <!-- Embedded QR Code -->
+                <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-pearl-400 shadow-sm">
+                  <div id="studioQrBox"></div>
+                  <div class="text-left">
+                    <div class="text-[10px] font-extrabold uppercase text-royal-900">Scan to Verify</div>
+                    <div class="text-[10px] text-slate-500 leading-tight max-w-[110px]">
+                      Digital Pearl Jubilee Credential
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-center sm:text-right">
+                  <div class="w-40 border-b border-royal-900/60 mb-1 mx-auto sm:mx-0 sm:ml-auto"></div>
+                  <div class="text-xs font-extrabold text-royal-900">Bhogendra Kusawaha</div>
+                  <div class="text-[11px] text-slate-600">Coordinator / Digital Head</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-royal-950 text-slate-300 border-t border-white/10 mt-10">
+      <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <div>
+          <strong class="text-pearl-300">Evergreen Academy (ESTD 2052 B.S.)</strong> • Siraha-01, Nepal • 30th Pearl Jubilee Portal
+        </div>
+        <div class="text-slate-400">
+          Digital Infrastructure &amp; QR System by <span class="text-white font-semibold">Bhogendra Kusawaha &amp; Digital Sub-Committee</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & STORAGE KEYS
+    // =========================================================================
+    const KEYS = {
+      REGISTRATIONS: 'ea30_registrations_v1',
+      NOMINEES: 'ea30_nominees_v1',
+      SCORES: 'ea30_scores_v1',
+      LUCKY: 'ea30_lucky_winners_v1',
+      LIVE_EVENTS: 'ea30_live_events_v1',
+      ANNOUNCEMENT: 'ea30_live_announcement_v1'
+    };
+
+    const CATEGORIES = ['Alumni', 'Teacher', 'Student', 'Staff', 'Committee Member', 'Guardian', 'Visitor'];
+
+    const COMMITTEE_MEMBERS = [
+      {
+        name: 'Bhogendra Kusawaha',
+        role: 'Coordinator / Digital Head',
+        duty: 'Portal Architecture, QR Check-In System, Stage Slideshow & Documentary Direction',
+        photo: 'assets/bhogendra.jpg',
+        lead: true
+      },
+      {
+        name: 'Suman Yadav',
+        role: 'Responsibility Member',
+        duty: 'Stage LED Display, Visual Media & Presentation Control',
+        photo: 'assets/suman.jpg',
+        lead: false
+      },
+      {
+        name: 'Anil Kumar Paswan',
+        role: 'Responsibility Member',
+        duty: 'Participant Registration Desk & Database Verification',
+        photo: 'assets/anil.jpg',
+        lead: false
+      },
+      {
+        name: 'Pankaj Sah',
+        role: 'Responsibility Member',
+        duty: 'Audio-Visual Sound System & Technical Operations',
+        photo: 'assets/pankaj.jpg',
+        lead: false
+      },
+      {
+        name: 'Shivam Yadav',
+        role: 'Responsibility Member',
+        duty: 'Gate QR Pass Scanning & Visitor Guidance',
+        photo: 'assets/shivam.jpg',
+        lead: false
+      },
+      {
+        name: 'Madhu Nayak',
+        role: 'Responsibility Member',
+        duty: 'Guest Hospitality, Certificates & Stage Coordination',
+        photo: 'assets/madhu.jpg',
+        lead: false
+      }
+    ];
+
+    const SLIDES_DATA = [
+      {
+        badge: '1995 A.D. / 2052 B.S. – 2083 B.S.',
+        title: '30 Glorious Years of Evergreen Academy',
+        subtitle: 'Celebrating three decades of academic excellence, discipline, and community leadership in Siraha-01, Nepal.',
+        image: '2.jpg'
+      },
+      {
+        badge: 'Pearl Jubilee Grand Celebration',
+        title: 'Honoring Our Founders, Teachers & Alumni',
+        subtitle: 'Uniting thirty batches of graduates, dedicated educators, parents, and well-wishers on 2083 Falgun 29.',
+        image: 'assets/slide2.jpg'
+      },
+      {
+        badge: 'Smart Campus & Digital Vision',
+        title: 'Innovation, Culture & Holistic Growth',
+        subtitle: 'Empowering the next generation of scholars in Madhesh Province with modern science, technology, and values.',
+        image: 'assets/slide3.jpg'
+      }
+    ];
+
+    let currentStudioTemplate = 'invitation';
+    let lastSelectedPassRecord = null;
+    let currentSlideIdx = 0;
+    let slideAutoPlay = true;
+
+    // =========================================================================
+    // 2. HELPER UTILITIES & TOAST NOTIFICATIONS
+    // =========================================================================
+    function showToast(message, isError = false) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastText');
+      const icon = document.getElementById('toastIcon');
+      text.textContent = message;
+      icon.className = isError
+        ? 'fa-solid fa-circle-exclamation text-rose-400 text-lg'
+        : 'fa-solid fa-circle-check text-pearl-400 text-lg';
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3600);
     }
 
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      if (btn) btn.classList.add('active');
+    function copyTextToClipboard(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Unable to copy link automatically.', true);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function generatePassId() {
+      return 'EA30-' + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function getMonogramAvatar(name) {
+      const initials = name.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase();
+      return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="%230b2545"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="%23f3d98b" font-family="sans-serif" font-size="40" font-weight="bold">${initials}</text></svg>`;
+    }
+
+    // =========================================================================
+    // 3. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-tab') === tabName;
+        if (isMatch) {
+          btn.classList.add('bg-pearl-500', 'text-royal-950', 'shadow');
+          btn.classList.remove('text-slate-200', 'hover:bg-white/10');
+        } else {
+          btn.classList.remove('bg-pearl-500', 'text-royal-950', 'shadow');
+          btn.classList.add('text-slate-200', 'hover:bg-white/10');
+        }
+      });
+
+      if (tabName === 'live') renderVisitorLiveQr();
+      if (tabName === 'studio') renderStudioPreview();
+    }
+
+    // =========================================================================
+    // 4. TAB 1: REGISTRATION & INDIVIDUAL QR SCAN LOGIC
+    // =========================================================================
+    function getRegistrations() {
+      return JSON.parse(localStorage.getItem(KEYS.REGISTRATIONS) || '[]');
+    }
+
+    function saveRegistrations(list) {
+      localStorage.setItem(KEYS.REGISTRATIONS, JSON.stringify(list));
+    }
+
+    function resetRegId() {
+      document.getElementById('regId').value = generatePassId();
+    }
+
+    function renderCategoryStats() {
+      const regs = getRegistrations();
+      document.getElementById('headerTotalCount').textContent = `${regs.length} Checked-In`;
+
+      const grid = document.getElementById('categoryStatsGrid');
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const count = regs.filter(r => r.category === cat).length;
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 p-3 text-center shadow-sm">
+            <div class="text-lg sm:text-xl font-extrabold text-royal-900">${count}</div>
+            <div class="text-[11px] font-semibold text-slate-500 truncate">${cat}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildPersonalQrUrl(record) {
+      const base = window.location.origin + window.location.pathname;
+      return `${base}?id=${encodeURIComponent(record.id)}&name=${encodeURIComponent(record.name)}&role=${encodeURIComponent(record.category)}&phone=${encodeURIComponent(record.phone || '')}&aff=${encodeURIComponent(record.affiliation || '')}`;
+    }
+
+    function displayDigitalPass(record) {
+      lastSelectedPassRecord = record;
+      const qrBox = document.getElementById('generatedPassQr');
+      qrBox.innerHTML = '';
+      new QRCode(qrBox, {
+        text: buildPersonalQrUrl(record),
+        width: 148,
+        height: 148,
+        colorDark: '#0b2545',
+        colorLight: '#ffffff'
+      });
+      document.getElementById('passHolderName').textContent = record.name;
+      document.getElementById('passHolderMeta').textContent = `${record.category}${record.phone ? ' • ' + record.phone : ''}`;
+      document.getElementById('passHolderId').textContent = `${record.id} • Checked In ${record.time}`;
+    }
+
+    function registerAttendee(entry, fromQrScan = false) {
+      const regs = getRegistrations();
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const existingIndex = regs.findIndex(r => r.id.toLowerCase() === entry.id.toLowerCase());
+
+      const record = {
+        id: entry.id,
+        name: entry.name,
+        category: entry.category,
+        phone: entry.phone || '',
+        affiliation: entry.affiliation || '',
+        time: timeStr
+      };
+
+      if (existingIndex > -1) {
+        regs[existingIndex] = record;
+      } else {
+        regs.push(record);
+      }
+
+      saveRegistrations(regs);
+      renderCategoryStats();
+      renderRegistrationTable();
+      displayDigitalPass(record);
+
+      if (fromQrScan) {
+        const banner = document.getElementById('qrScanBanner');
+        document.getElementById('qrBannerTitle').textContent = `${record.name} (${record.id})`;
+        document.getElementById('qrBannerMeta').textContent = `Category: ${record.category} • Verified & Checked In at ${timeStr}`;
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function renderRegistrationTable() {
+      const query = (document.getElementById('regSearchInput').value || '').toLowerCase();
+      const regs = getRegistrations().slice().reverse().filter(r =>
+        r.name.toLowerCase().includes(query) ||
+        r.id.toLowerCase().includes(query) ||
+        r.category.toLowerCase().includes(query)
+      );
+
+      const tbody = document.getElementById('registrationTableBody');
+      if (!regs.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No registrations recorded yet. Register above or scan an individual QR code.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = regs.map(r => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-2.5 px-3 font-mono font-bold text-royal-900">${r.id}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-900">${r.name}</td>
+          <td class="py-2.5 px-3">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-royal-900/10 text-royal-900">${r.category}</span>
+          </td>
+          <td class="py-2.5 px-3 text-slate-600">${r.phone || '-'}</td>
+          <td class="py-2.5 px-3 text-slate-600">${r.affiliation || '-'}</td>
+          <td class="py-2.5 px-3 text-emerald-700 font-semibold">${r.time}</td>
+          <td class="py-2.5 px-3 text-right">
+            <button onclick='displayDigitalPass(${JSON.stringify(r).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-pearl-100 hover:bg-pearl-300 text-pearl-800 text-xs font-bold">
+              View QR
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('registrationForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entry = {
+        id: document.getElementById('regId').value.trim() || generatePassId(),
+        category: document.getElementById('regCategory').value,
+        name: document.getElementById('regName').value.trim(),
+        phone: document.getElementById('regPhone').value.trim(),
+        affiliation: document.getElementById('regAffiliation').value.trim()
+      };
+      registerAttendee(entry, false);
+      showToast(`Registered ${entry.name} (${entry.id}) successfully!`);
+      document.getElementById('regName').value = '';
+      document.getElementById('regPhone').value = '';
+      document.getElementById('regAffiliation').value = '';
+      resetRegId();
+    });
+
+    function copyPassLink() {
+      if (!lastSelectedPassRecord) {
+        showToast('Register or select an attendee pass first.', true);
+        return;
+      }
+      copyTextToClipboard(buildPersonalQrUrl(lastSelectedPassRecord), 'Individual QR check-in link copied!');
+    }
+
+    function sendToCertificate() {
+      if (!lastSelectedPassRecord) {
+        showToast('Register or select an attendee first.', true);
+        return;
+      }
+      setStudioTemplate('certificate');
+      document.getElementById('studioRecipient').value = lastSelectedPassRecord.name;
+      document.getElementById('studioSubtitle').value = `Certificate of Participation • ${lastSelectedPassRecord.category}`;
+      document.getElementById('studioMessage').value = `In grateful recognition of active participation in the 30th Anniversary (Pearl Jubilee) Celebration of Evergreen Academy, Siraha-01 (Pass ID: ${lastSelectedPassRecord.id}).`;
+      switchTab('studio');
+      showToast(`Loaded ${lastSelectedPassRecord.name} into Certificate Designer.`);
+    }
+
+    function exportRegistrationsCSV() {
+      const regs = getRegistrations();
+      if (!regs.length) {
+        showToast('No registrations available to export.', true);
+        return;
+      }
+      const header = 'Pass_ID,Full_Name,Category,Phone_Batch,Affiliation,CheckIn_Time\n';
+      const rows = regs.map(r => `"${r.id}","${r.name}","${r.category}","${r.phone}","${r.affiliation}","${r.time}"`).join('\n');
+      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Evergreen_Academy_30th_Jubilee_Attendance.csv';
+      link.click();
+      showToast('Attendance CSV downloaded.');
+    }
+
+    // =========================================================================
+    // 5. TAB 2: SLIDESHOW & RESPONSIBILITY COMMITTEE
+    // =========================================================================
+    function renderSlideshow() {
+      const wrapper = document.getElementById('slidesWrapper');
+      const dots = document.getElementById('slideDots');
+
+      wrapper.innerHTML = SLIDES_DATA.map((slide, idx) => `
+        <div class="${idx === currentSlideIdx ? 'block' : 'hidden'} transition-all duration-500">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pearl-500 text-royal-950 text-xs font-extrabold uppercase tracking-wider mb-3">
+            ${slide.badge}
+          </span>
+          <img src="${slide.image}" onerror="this.style.display='none'" alt="${slide.title}" class="slide-img mx-auto max-h-60 rounded-xl border-2 border-pearl-400/50 shadow-lg mb-4 object-cover" />
+          <h3 class="font-ceremonial text-2xl sm:text-4xl font-extrabold text-pearl-300">${slide.title}</h3>
+          <p class="text-sm sm:text-lg text-slate-200 max-w-2xl mx-auto mt-2">${slide.subtitle}</p>
+        </div>
+      `).join('');
+
+      dots.innerHTML = SLIDES_DATA.map((_, idx) => `
+        <button onclick="goToSlide(${idx})" class="h-2.5 rounded-full transition-all ${idx === currentSlideIdx ? 'w-8 bg-pearl-400' : 'w-2.5 bg-white/30'}"></button>
+      `).join('');
+    }
+
+    function nextSlide() {
+      currentSlideIdx = (currentSlideIdx + 1) % SLIDES_DATA.length;
+      renderSlideshow();
+    }
+
+    function prevSlide() {
+      currentSlideIdx = (currentSlideIdx - 1 + SLIDES_DATA.length) % SLIDES_DATA.length;
+      renderSlideshow();
+    }
+
+    function goToSlide(idx) {
+      currentSlideIdx = idx;
+      renderSlideshow();
+    }
+
+    function toggleSlideAuto() {
+      slideAutoPlay = !slideAutoPlay;
+      const btn = document.getElementById('slideAutoBtn');
+      btn.innerHTML = slideAutoPlay
+        ? '<i class="fa-solid fa-pause mr-1"></i> Pause Auto'
+        : '<i class="fa-solid fa-play mr-1"></i> Resume Auto';
+    }
+
+    function launchSlideshowFullscreen() {
+      const container = document.getElementById('slideshowContainer');
+      if (container.requestFullscreen) {
+        container.requestFullscreen();
+      } else if (container.webkitRequestFullscreen) {
+        container.webkitRequestFullscreen();
+      }
+    }
+
+    setInterval(() => {
+      if (slideAutoPlay) nextSlide();
+    }, 4500);
+
+    function renderCommitteeMembers() {
+      const grid = document.getElementById('committeeGrid');
+      grid.innerHTML = COMMITTEE_MEMBERS.map(m => `
+        <div class="rounded-2xl p-5 text-center border transition hover:shadow-md ${m.lead ? 'bg-pearl-50 border-2 border-pearl-500' : 'bg-slate-50 border-slate-200'}">
+          <img src="${m.photo}" onerror="this.onerror=null;this.src='${getMonogramAvatar(m.name)}';" alt="${m.name}" class="w-24 h-24 rounded-full mx-auto object-cover border-4 ${m.lead ? 'border-pearl-500' : 'border-royal-900'} shadow-md mb-3" />
+          <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${m.lead ? 'bg-pearl-500 text-royal-950' : 'bg-royal-900 text-white'}">
+            ${m.role}
+          </span>
+          <h3 class="text-lg font-extrabold text-royal-900 mt-2">${m.name}</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${m.duty}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. TAB 3: PROGRAMS, NOMINEES, SCOREBOARD & LUCKY DRAW
+    // =========================================================================
+    function getNominees() {
+      return JSON.parse(localStorage.getItem(KEYS.NOMINEES) || '[]');
+    }
+
+    function renderNominees() {
+      const list = getNominees();
+      document.getElementById('nomineeCount').textContent = list.length;
+      const container = document.getElementById('nomineeList');
+      if (!list.length) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No nominees registered yet.</p>`;
+        return;
+      }
+      container.innerHTML = list.slice().reverse().map((n, i) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div>
+            <div class="font-bold text-royal-900">${n.name}</div>
+            <div class="text-slate-500">${n.event} ${n.house ? '• ' + n.house : ''}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-pearl-100 text-pearl-800 font-bold">Nominee</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('nomineeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const list = getNominees();
+      list.push({
+        name: document.getElementById('nomName').value.trim(),
+        event: document.getElementById('nomEvent').value,
+        house: document.getElementById('nomHouse').value.trim()
+      });
+      localStorage.setItem(KEYS.NOMINEES, JSON.stringify(list));
+      e.target.reset();
+      renderNominees();
+      showToast('Program nominee registered!');
+    });
+
+    function getScores() {
+      const saved = localStorage.getItem(KEYS.SCORES);
+      if (saved) return JSON.parse(saved);
+      const defaults = [
+        { category: 'Quiz', team: 'Sagarmatha House (Red)', points: 85 },
+        { category: 'Quiz', team: 'Koshi House (Blue)', points: 78 },
+        { category: 'Debate', team: 'Priya Kumari Mandal (Grade 10)', points: 92 },
+        { category: 'Games', team: 'Alumni XI Cricket Team', points: 110 }
+      ];
+      localStorage.setItem(KEYS.SCORES, JSON.stringify(defaults));
+      return defaults;
+    }
+
+    function renderScoreboard() {
+      const scores = getScores().slice().sort((a, b) => b.points - a.points);
+      const tbody = document.getElementById('scoreboardBody');
+      tbody.innerHTML = scores.map((item, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-bold text-royal-900">${item.category}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800">${item.team}</td>
+          <td class="py-2.5 px-3 font-mono font-extrabold text-emerald-700">${item.points} pts</td>
+          <td class="py-2.5 px-3">
+            ${idx === 0 ? '<span class="px-2 py-0.5 rounded-full bg-pearl-100 text-pearl-800 text-[11px] font-bold">1st Leading</span>' : '<span class="text-slate-400 text-xs">Ranked #' + (idx + 1) + '</span>'}
+          </td>
+          <td class="py-2.5 px-3 text-right">
+            <button onclick="deleteScore(${idx})" class="text-rose-500 hover:text-rose-700 text-xs font-semibold">Remove</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function deleteScore(sortedIdx) {
+      const scores = getScores().slice().sort((a, b) => b.points - a.points);
+      scores.splice(sortedIdx, 1);
+      localStorage.setItem(KEYS.SCORES, JSON.stringify(scores));
+      renderScoreboard();
+    }
+
+    document.getElementById('scoreForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const scores = getScores();
+      scores.push({
+        category: document.getElementById('scoreCategory').value,
+        team: document.getElementById('scoreTeam').value.trim(),
+        points: Number(document.getElementById('scorePoints').value)
+      });
+      localStorage.setItem(KEYS.SCORES, JSON.stringify(scores));
+      e.target.reset();
+      renderScoreboard();
+      showToast('Competition score updated!');
+    });
+
+    // Lucky Draw Winner Engine
+    function renderLuckyHistory() {
+      const winners = JSON.parse(localStorage.getItem(KEYS.LUCKY) || '[]');
+      const box = document.getElementById('luckyHistoryList');
+      if (!winners.length) {
+        box.innerHTML = '<div class="text-slate-400 italic">No lucky draw winners selected yet.</div>';
+        return;
+      }
+      box.innerHTML = winners.slice().reverse().map(w => `
+        <div class="flex justify-between items-center py-1 border-b border-white/5">
+          <span><strong class="text-pearl-300">${w.prize}:</strong> ${w.name} (${w.id})</span>
+          <span class="text-slate-400">${w.time}</span>
+        </div>
+      `).join('');
+    }
+
+    function runLuckyDraw() {
+      const regs = getRegistrations();
+      const pool = regs.length
+        ? regs
+        : [
+            { id: 'EA30-1001', name: 'Sample Alumni Guest', category: 'Alumni' },
+            { id: 'EA30-1002', name: 'Sample Guardian Visitor', category: 'Guardian' }
+          ];
+
+      const btn = document.getElementById('spinLuckyBtn');
+      btn.disabled = true;
+      let ticks = 0;
+      const interval = setInterval(() => {
+        const randomCandidate = pool[Math.floor(Math.random() * pool.length)];
+        document.getElementById('luckyWinnerName').textContent = randomCandidate.name;
+        document.getElementById('luckyWinnerDetails').textContent = `${randomCandidate.id} • ${randomCandidate.category}`;
+        ticks++;
+        if (ticks >= 18) {
+          clearInterval(interval);
+          btn.disabled = false;
+          const winner = pool[Math.floor(Math.random() * pool.length)];
+          const prize = document.getElementById('luckyPrizeTier').value;
+          const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+          document.getElementById('luckyWinnerName').textContent = `🎉 ${winner.name}`;
+          document.getElementById('luckyWinnerDetails').textContent = `${prize} • Pass ${winner.id} (${winner.category})`;
+
+          const winners = JSON.parse(localStorage.getItem(KEYS.LUCKY) || '[]');
+          winners.push({ prize, name: winner.name, id: winner.id, time });
+          localStorage.setItem(KEYS.LUCKY, JSON.stringify(winners));
+          renderLuckyHistory();
+          showToast(`Lucky Winner Selected: ${winner.name}!`);
+        }
+      }, 75);
+    }
+
+    // =========================================================================
+    // 7. TAB 4: LIVE EVENTS & VISITOR SELF-SERVICE QR PORTAL
+    // =========================================================================
+    function getLiveEvents() {
+      const saved = localStorage.getItem(KEYS.LIVE_EVENTS);
+      if (saved) return JSON.parse(saved);
+      const defaults = [
+        { time: '09:30 AM', title: 'Gate Registration & Welcome Tilak', venue: 'Main Entrance, Siraha-01', status: 'Completed' },
+        { time: '10:30 AM', title: '30th Pearl Jubilee Inauguration & March Past', venue: 'Central Jubilee Stage', status: 'Live Now' },
+        { time: '11:30 AM', title: 'Official 30-Year Documentary Premiere', venue: 'Main Auditorium LED Screen', status: 'Up Next' },
+        { time: '01:00 PM', title: 'Inter-House Quiz Grand Finale & Debate', venue: 'Central Jubilee Stage', status: 'Up Next' },
+        { time: '03:00 PM', title: 'Cultural Gala, Felicitation & Lucky Draw', venue: 'Central Jubilee Stage', status: 'Up Next' }
+      ];
+      localStorage.setItem(KEYS.LIVE_EVENTS, JSON.stringify(defaults));
+      return defaults;
+    }
+
+    function renderLiveEvents() {
+      const events = getLiveEvents();
+      const savedAnnouncement = localStorage.getItem(KEYS.ANNOUNCEMENT);
+      if (savedAnnouncement) {
+        document.getElementById('liveAnnouncementBox').textContent = savedAnnouncement;
+      }
+
+      const container = document.getElementById('liveEventsList');
+      container.innerHTML = events.map((ev, idx) => {
+        let badgeStyle = 'bg-slate-100 text-slate-700 border-slate-300';
+        if (ev.status === 'Live Now') badgeStyle = 'bg-rose-600 text-white border-rose-600 animate-pulse';
+        if (ev.status === 'Completed') badgeStyle = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border ${ev.status === 'Live Now' ? 'border-rose-400 bg-rose-50/40' : 'border-slate-200 bg-slate-50/60'}">
+            <div class="flex items-start gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-royal-900 text-pearl-300 font-mono text-xs font-bold shrink-0 mt-0.5">
+                ${ev.time}
+              </span>
+              <div>
+                <h4 class="font-bold text-royal-900 text-sm sm:text-base">${ev.title}</h4>
+                <p class="text-xs text-slate-500"><i class="fa-solid fa-location-dot mr-1"></i> ${ev.venue}</p>
+              </div>
+            </div>
+            <button onclick="cycleEventStatus(${idx})" class="self-start sm:self-center px-3.5 py-1.5 rounded-full text-xs font-extrabold border ${badgeStyle} transition">
+              ${ev.status}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function cycleEventStatus(idx) {
+      const order = ['Up Next', 'Live Now', 'Completed'];
+      const events = getLiveEvents();
+      const nextIdx = (order.indexOf(events[idx].status) + 1) % order.length;
+      events[idx].status = order[nextIdx];
+      localStorage.setItem(KEYS.LIVE_EVENTS, JSON.stringify(events));
+      renderLiveEvents();
+    }
+
+    function updateAnnouncement() {
+      const val = document.getElementById('newAnnouncementInput').value.trim();
+      if (!val) return;
+      localStorage.setItem(KEYS.ANNOUNCEMENT, val);
+      document.getElementById('liveAnnouncementBox').textContent = val;
+      document.getElementById('newAnnouncementInput').value = '';
+      showToast('Live stage announcement updated!');
+    }
+
+    function renderVisitorLiveQr() {
+      const liveUrl = `${window.location.origin}${window.location.pathname}?tab=live`;
+      document.getElementById('visitorLiveUrlText').textContent = liveUrl;
+      const box = document.getElementById('visitorLiveQr');
+      box.innerHTML = '';
+      new QRCode(box, {
+        text: liveUrl,
+        width: 170,
+        height: 170,
+        colorDark: '#0b2545',
+        colorLight: '#ffffff'
+      });
+    }
+
+    function copyLiveVisitorUrl() {
+      const liveUrl = `${window.location.origin}${window.location.pathname}?tab=live`;
+      copyTextToClipboard(liveUrl, 'Visitor Live Portal link copied!');
+    }
+
+    // =========================================================================
+    // 8. TAB 5: BANNER, CERTIFICATE & INVITATION STUDIO (WITH QR)
+    // =========================================================================
+    function setStudioTemplate(tpl) {
+      currentStudioTemplate = tpl;
+      document.querySelectorAll('.studio-tpl-btn').forEach(btn => {
+        btn.className = 'studio-tpl-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700';
+      });
+      const activeBtn = document.getElementById('tplBtn-' + tpl);
+      if (activeBtn) {
+        activeBtn.className = 'studio-tpl-btn py-2 px-2 rounded-xl text-xs font-bold border-2 border-royal-900 bg-royal-900 text-white';
+      }
+
+      const canvas = document.getElementById('printableCanvas');
+      const badge = document.getElementById('previewBadgeLabel');
+      if (tpl === 'banner') {
+        badge.textContent = 'Official Stage Banner';
+        canvas.classList.remove('bg-pearl-50', 'text-royal-950');
+        canvas.classList.add('royal-gradient', 'text-white');
+        document.getElementById('previewRecipient').classList.replace('text-royal-900', 'text-pearl-300');
+        document.getElementById('previewMessage').classList.replace('text-slate-700', 'text-slate-200');
+      } else {
+        badge.textContent = tpl === 'certificate' ? 'Certificate of Honor' : 'Official Invitation';
+        canvas.classList.add('bg-pearl-50', 'text-royal-950');
+        canvas.classList.remove('royal-gradient', 'text-white');
+        document.getElementById('previewRecipient').classList.replace('text-pearl-300', 'text-royal-900');
+        document.getElementById('previewMessage').classList.replace('text-slate-200', 'text-slate-700');
+      }
+      renderStudioPreview();
+    }
+
+    function buildStudioQrUrl() {
+      const base = window.location.origin + window.location.pathname;
+      const to = document.getElementById('studioRecipient').value.trim();
+      const sub = document.getElementById('studioSubtitle').value.trim();
+      return `${base}?tab=studio&doc=${encodeURIComponent(currentStudioTemplate)}&to=${encodeURIComponent(to)}&sub=${encodeURIComponent(sub)}`;
+    }
+
+    function renderStudioPreview() {
+      const recipient = document.getElementById('studioRecipient').value || 'Honored Guest';
+      const subtitle = document.getElementById('studioSubtitle').value || '30th Pearl Jubilee Celebration';
+      const date = document.getElementById('studioDate').value || '2083 Falgun 29';
+      const venue = document.getElementById('studioVenue').value || 'Evergreen Academy, Siraha-01';
+      const msg = document.getElementById('studioMessage').value || '';
+
+      document.getElementById('previewRecipient').textContent = recipient;
+      document.getElementById('previewSubtitle').textContent = subtitle;
+      document.getElementById('previewDate').textContent = date;
+      document.getElementById('previewVenue').textContent = venue;
+      document.getElementById('previewMessage').textContent = msg;
+
+      const qrBox = document.getElementById('studioQrBox');
+      qrBox.innerHTML = '';
+      new QRCode(qrBox, {
+        text: buildStudioQrUrl(),
+        width: 76,
+        height: 76,
+        colorDark: '#0b2545',
+        colorLight: '#ffffff'
+      });
+    }
+
+    function copyStudioShareLink() {
+      copyTextToClipboard(buildStudioQrUrl(), 'Digital certificate/invitation QR link copied!');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION & URL QUERY PARAMETER ROUTING
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+
+      // 1. Check if opened in Dedicated Documentary Theater Mode (?view=documentary)
+      if (params.get('view') === 'documentary') {
+        document.getElementById('mainAppWrapper').classList.add('hidden');
+        const theater = document.getElementById('documentaryTheaterView');
+        theater.classList.remove('hidden');
+        theater.classList.add('flex');
+        return;
+      }
+
+      // 2. Render all UI components
+      resetRegId();
+      renderCategoryStats();
+      renderRegistrationTable();
+      renderSlideshow();
+      renderCommitteeMembers();
+      renderNominees();
+      renderScoreboard();
+      renderLuckyHistory();
+      renderLiveEvents();
+      renderVisitorLiveQr();
+      renderStudioPreview();
+
+      // 3. Handle Individual QR Scan Auto Check-In (?id=...&name=...)
+      const qrId = params.get('id');
+      const qrName = params.get('name');
+      if (qrId && qrName) {
+        const qrRole = params.get('role') || 'Alumni';
+        const qrPhone = params.get('phone') || '';
+        const qrAff = params.get('aff') || '';
+
+        document.getElementById('regId').value = qrId;
+        document.getElementById('regName').value = qrName;
+        document.getElementById('regCategory').value = CATEGORIES.includes(qrRole) ? qrRole : 'Visitor';
+        document.getElementById('regPhone').value = qrPhone;
+        document.getElementById('regAffiliation').value = qrAff;
+
+        registerAttendee({
+          id: qrId,
+          name: qrName,
+          category: CATEGORIES.includes(qrRole) ? qrRole : 'Visitor',
+          phone: qrPhone,
+          affiliation: qrAff
+        }, true);
+      }
+
+      // 4. Handle Direct Tab Deep-Linking (?tab=live or ?tab=studio&doc=...)
+      const requestedTab = params.get('tab');
+      if (requestedTab === 'studio') {
+        const docType = params.get('doc') || 'invitation';
+        const toParam = params.get('to');
+        const subParam = params.get('sub');
+        if (toParam) document.getElementById('studioRecipient').value = toParam;
+        if (subParam) document.getElementById('studioSubtitle').value = subParam;
+        setStudioTemplate(docType);
+        switchTab('studio');
+      } else if (requestedTab && ['registration', 'media', 'programs', 'live'].includes(requestedTab)) {
+        switchTab(requestedTab);
+      }
+    });
+  </script>
+</body>
+</html>
